@@ -4,14 +4,18 @@ import { ProductCard } from './components/ProductCard';
 import { SkeletonCard } from './components/SkeletonCard';
 import { ErrorState } from './components/ErrorState';
 import { EmptyState } from './components/EmptyState';
+import { ProductModal } from './components/ProductModal';
 import { useProducts } from './hooks/useProducts';
 import { filterProducts } from './lib/filterProducts';
 import { plural } from './lib/pluralize';
+import type { Product } from './types';
 
 const SKELETON_COUNT = 8;
 
 export default function App() {
   const [query, setQuery] = useState('');
+
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const [simulateFailure, setSimulateFailure] = useState(false);
 
@@ -69,7 +73,7 @@ export default function App() {
                   <ProductCard
                     key={product.id}
                     product={product}
-                    onSelect={() => undefined}
+                    onSelect={setSelectedProduct}
                   />
                 ))}
               </div>
@@ -79,6 +83,14 @@ export default function App() {
           </section>
         )}
       </main>
+
+      {selectedProduct && (
+        <ProductModal
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          onBuy={() => undefined}
+        />
+      )}
 
       <button
         className="dev-fail-toggle"
