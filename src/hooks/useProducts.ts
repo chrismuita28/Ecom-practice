@@ -29,10 +29,13 @@ export function useProducts(options: FetchProductsOptions = {}) {
     simulateFailureRef.current = simulateFailure;
   }, [simulateFailure]);
 
-  const startRequest = useCallback(() => {
+  const startRequest = useCallback((simulateFailureOverride?: boolean) => {
     const requestId = ++requestIdRef.current;
 
-    fetchProducts({ simulateFailure: simulateFailureRef.current })
+    const fail =
+      simulateFailureOverride ?? simulateFailureRef.current;
+
+    fetchProducts({ simulateFailure: fail })
       .then((products) => {
         if (requestId !== requestIdRef.current) return;
         setState({ status: 'success', products, error: null });
@@ -49,14 +52,17 @@ export function useProducts(options: FetchProductsOptions = {}) {
       });
   }, []);
 
-  const retry = useCallback(() => {
-    setState((prev) => ({
-      status: 'loading',
-      products: prev.products,
-      error: null,
-    }));
-    startRequest();
-  }, [startRequest]);
+  const retry = useCallback(
+    (simulateFailureOverride?: boolean) => {
+      setState((prev) => ({
+        status: 'loading',
+        products: prev.products,
+        error: null,
+      }));
+      startRequest(simulateFailureOverride);
+    },
+    [startRequest],
+  );
 
   useEffect(() => {
     startRequest();
