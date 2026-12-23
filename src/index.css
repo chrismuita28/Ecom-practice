@@ -479,6 +479,89 @@ button {
   outline-offset: 2px;
 }
 
+/* ============ Мини-корзина в шапке ============ */
+
+.header__cart-wrap {
+  position: relative;
+}
+
+.cart-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 200;
+  width: 320px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.cart-panel__empty {
+  margin: 0;
+  font-size: 14px;
+  color: #6c757d;
+  text-align: center;
+}
+
+.cart-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cart-panel__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.cart-panel__title {
+  color: #212529;
+}
+
+.cart-panel__sum {
+  color: #0d6efd;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cart-panel__footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-panel__total {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.button--secondary {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6c757d;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.button--secondary:hover {
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
 /* ============ Dev-переключатель сбоя ============ */
 
 .dev-fail-toggle {

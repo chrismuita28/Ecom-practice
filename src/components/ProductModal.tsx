@@ -2,18 +2,19 @@ import { useEffect } from 'react';
 import { FocusTrap } from 'focus-trap-react';
 import type { Product } from '../types';
 import { formatPrice } from '../lib/formatPrice';
+import { useCart } from '../cart/CartContext';
 import { CloseIcon } from './Icons';
 
 interface ProductModalProps {
   product: Product;
   onClose: () => void;
-  onBuy: (product: Product) => void;
 }
 
 /**
  * Модальное окно товара.
  */
-export function ProductModal({ product, onClose, onBuy }: ProductModalProps) {
+export function ProductModal({ product, onClose }: ProductModalProps) {
+  const { add } = useCart();
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -76,7 +77,10 @@ export function ProductModal({ product, onClose, onBuy }: ProductModalProps) {
             <button
               className="button button--primary modal__buy"
               type="button"
-              onClick={() => onBuy(product)}
+              onClick={() => {
+                add(product.id);
+                onClose();
+              }}
             >
               Купить
             </button>

@@ -37,7 +37,11 @@ export default function App() {
 
   return (
     <div className="page">
-      <Header query={query} onQueryChange={setQuery} cartCount={0} />
+      <Header
+        query={query}
+        onQueryChange={setQuery}
+        catalog={products}
+      />
 
       <main className="main">
         {status === 'loading' && (
@@ -88,7 +92,6 @@ export default function App() {
         <ProductModal
           product={selectedProduct}
           onClose={() => setSelectedProduct(null)}
-          onBuy={() => undefined}
         />
       )}
 
