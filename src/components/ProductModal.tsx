@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
 import { FocusTrap } from 'focus-trap-react';
-import type { Product } from '../types';
+import { useEffect } from 'react';
+import { useCart } from '../cart/useCart';
 import { formatPrice } from '../lib/formatPrice';
-import { useCart } from '../cart/CartContext';
+import type { Product } from '../types';
 import { CloseIcon } from './Icons';
 
 interface ProductModalProps {

@@ -1,5 +1,5 @@
-import type { Product } from '../types';
 import { formatPrice } from '../lib/formatPrice';
+import type { Product } from '../types';
 import { ProductImage } from './ProductImage';
 
 interface ProductCardProps {

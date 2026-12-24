@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { CartIcon, LogoIcon, SearchIcon } from './Icons';
-import { useCart } from '../cart/CartContext';
+import { useCart } from '../cart/useCart';
 import { formatPrice } from '../lib/formatPrice';
 import type { Product } from '../types';
+import { CartIcon, LogoIcon, SearchIcon } from './Icons';
 
 interface HeaderProps {
   query: string;

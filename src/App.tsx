@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
+import { EmptyState } from './components/EmptyState';
+import { ErrorState } from './components/ErrorState';
 import { Header } from './components/Header';
 import { ProductCard } from './components/ProductCard';
-import { SkeletonCard } from './components/SkeletonCard';
-import { ErrorState } from './components/ErrorState';
-import { EmptyState } from './components/EmptyState';
 import { ProductModal } from './components/ProductModal';
+import { SkeletonCard } from './components/SkeletonCard';
 import { useProducts } from './hooks/useProducts';
 import { filterProducts } from './lib/filterProducts';
 import { plural } from './lib/pluralize';
