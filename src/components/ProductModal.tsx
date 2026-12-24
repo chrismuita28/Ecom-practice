@@ -4,6 +4,7 @@ import { useCart } from '../cart/useCart';
 import { formatPrice } from '../lib/formatPrice';
 import type { Product } from '../types';
 import { CloseIcon } from './Icons';
+import { ProductImage } from './ProductImage';
 
 interface ProductModalProps {
   product: Product;
@@ -51,20 +52,11 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           </button>
 
           <div className="modal__image-wrap">
-            <img
-              className="modal__image"
+            <ProductImage
               src={product.image}
               alt={product.title}
-              onError={(event) => {
-                event.currentTarget.style.display = 'none';
-                event.currentTarget.parentElement
-                  ?.querySelector('.modal__image-fallback')
-                  ?.classList.remove('modal__image-fallback--hidden');
-              }}
+              className="modal__image"
             />
-            <div className="modal__image-fallback modal__image-fallback--hidden">
-              {product.title.charAt(0).toUpperCase()}
-            </div>
           </div>
 
           <div className="modal__info">

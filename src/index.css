@@ -213,7 +213,6 @@ button {
   color: #adb5bd;
   background: #e9ecef;
 }
-
 .product-card__body {
   padding: 16px;
   display: flex;
@@ -411,21 +410,6 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.modal__image-fallback {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 64px;
-  font-weight: 700;
-  color: #adb5bd;
-}
-
-.modal__image-fallback--hidden {
-  display: none;
 }
 
 .modal__info {

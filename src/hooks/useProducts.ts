@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { fetchProducts, type FetchProductsOptions } from '../api/products';
+import { fetchProducts } from '../api/products';
 import type { Product } from '../types';
 
 export type ProductsStatus = 'loading' | 'success' | 'error';
 
-export interface ProductsState {
+interface ProductsState {
   status: ProductsStatus;
   products: Product[];
   error: string | null;
@@ -12,11 +12,9 @@ export interface ProductsState {
 
 /**
  * Загрузка каталога как небольшой state machine:
- * loading -> success | error, retry -> снова loading.
+ * loading -> success | error, load() -> снова loading.
  */
-export function useProducts(options: FetchProductsOptions = {}) {
-  const { simulateFailure } = options;
-
+export function useProducts() {
   const [state, setState] = useState<ProductsState>({
     status: 'loading',
     products: [],
@@ -24,18 +22,11 @@ export function useProducts(options: FetchProductsOptions = {}) {
   });
 
   const requestIdRef = useRef(0);
-  const simulateFailureRef = useRef(simulateFailure);
-  useEffect(() => {
-    simulateFailureRef.current = simulateFailure;
-  }, [simulateFailure]);
 
-  const startRequest = useCallback((simulateFailureOverride?: boolean) => {
+  const startFetch = useCallback((simulateFailure: boolean) => {
     const requestId = ++requestIdRef.current;
 
-    const fail =
-      simulateFailureOverride ?? simulateFailureRef.current;
-
-    fetchProducts({ simulateFailure: fail })
+    fetchProducts({ simulateFailure })
       .then((products) => {
         if (requestId !== requestIdRef.current) return;
         setState({ status: 'success', products, error: null });
@@ -52,21 +43,21 @@ export function useProducts(options: FetchProductsOptions = {}) {
       });
   }, []);
 
-  const retry = useCallback(
-    (simulateFailureOverride?: boolean) => {
+  const load = useCallback(
+    (simulateFailure: boolean) => {
       setState((prev) => ({
         status: 'loading',
         products: prev.products,
         error: null,
       }));
-      startRequest(simulateFailureOverride);
+      startFetch(simulateFailure);
     },
-    [startRequest],
+    [startFetch],
   );
 
   useEffect(() => {
-    startRequest();
-  }, [startRequest]);
+    startFetch(false);
+  }, [startFetch]);
 
-  return { ...state, retry };
+  return { ...state, load };
 }

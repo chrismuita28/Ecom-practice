@@ -19,7 +19,7 @@ export default function App() {
 
   const [simulateFailure, setSimulateFailure] = useState(false);
 
-  const { status, products, error, retry } = useProducts({ simulateFailure });
+  const { status, products, error, load } = useProducts();
 
   const visibleProducts = useMemo(
     () => filterProducts(products, query),
@@ -32,7 +32,7 @@ export default function App() {
   const toggleFailure = () => {
     const next = !simulateFailure;
     setSimulateFailure(next);
-    if (next) retry(true);
+    load(next);
   };
 
   return (
@@ -56,7 +56,10 @@ export default function App() {
         )}
 
         {status === 'error' && (
-          <ErrorState message={error ?? ''} onRetry={() => retry()} />
+          <ErrorState
+            message={error ?? ''}
+            onRetry={() => load(simulateFailure)}
+          />
         )}
 
         {status === 'success' && (

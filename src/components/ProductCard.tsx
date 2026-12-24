@@ -16,7 +16,11 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
       aria-haspopup="dialog"
     >
       <div className="product-card__image-wrap">
-        <ProductImage src={product.image} alt={product.title} />
+        <ProductImage
+          src={product.image}
+          alt={product.title}
+          className="product-card__image"
+        />
       </div>
       <div className="product-card__body">
         <h3 className="product-card__title">{product.title}</h3>
