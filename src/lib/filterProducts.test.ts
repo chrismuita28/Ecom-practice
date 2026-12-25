@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { filterProducts } from './filterProducts';
 import type { Product } from '../types';
+import { filterProducts } from './filterProducts';
 
 const catalog: Product[] = [
   {
