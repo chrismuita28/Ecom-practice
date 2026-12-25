@@ -1,4 +1,4 @@
-/** Карточка-скелетон для состояния загрузки. */
+/** Карточка-скелетон. */
 export function SkeletonCard() {
   return (
     <div className="skeleton-card" aria-hidden="true">
